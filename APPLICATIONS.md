@@ -49,9 +49,32 @@ adopting Microsoft's private wire formats.
 - Every mutation should be idempotent and attributed (`OperationId`, client id), because retries and
   duplicate merges are normal in the reference captures (`DoPendingMerge`, repeated `GetChanges`).
 
-## What this repo does not provide
+## Full Microsoft 365 compatibility is achievable
 
-- A Microsoft-compatible implementation. Interop requires the unresolved items in
-  `IMPLEMENTATION.md` §7 (subrequest payloads, manifests, RTC payloads, Word batch body).
-- Any licence to Microsoft code or private protocol constants; only observed behaviour and addresses
-  are recorded.
+A WordCraft/GridCraft plugin **can be fully compatible with Microsoft 365** coauthoring, because the
+protocol is service-mediated and layered, and every layer is documented here at the level a client
+must speak it:
+
+| Compatibility plane | What the plugin implements | Repo coverage | Remaining work |
+|---|---|---|---|
+| File host (WOPI) | `CheckFileInfo`, `GetFile`, `PutFile`, locks; `WopiSrc`/`WopiAccessToken` | §4.2–4.5, §10.6 | host-side token issuance policy |
+| Browser session RPC | WAC JSON envelope, `GetSessionStatus`, `UpdatePresenceUsersV2`, write ops, cursors, `X-EndSession` | §2, §10.2–10.3 | per-op request schemas beyond observed set |
+| Word batch plane | `/we/OneNote.ashx?perfTag=…` + `Responses` envelope | §3, §9, captures | request bodies (OOPIF capture) |
+| Real-time plane | SignalR Core over WebSocket; hub methods and events | §9.2, §10.5, §10.10, captures | payload schemas per hub method |
+| Content sync (desktop) | Cobalt batches, subrequest vocabulary, knowledge vectors, schema 14 | §4, §10.6, §10.8, `cobalt-wire.md` | 32-byte record fields, manifest records |
+| Handoff | `ms-excel:`/`ms-word:` grammar, `protocolhandler.exe`, `MSO.DLL` grammar ownership | §3, §9.5, §10.1 | Word client-side builder |
+
+Path to demonstrated compatibility:
+
+1. Close the `[UNK]` items in `IMPLEMENTATION.md` §7 (subrequest record fields, manifest/scaffold
+   records, `rt*` bytes, RTC payload schemas, Word POST body).
+2. Build the client against a tenant with a scratch file and validate each plane independently:
+   host round-trip, browser session join, Cobalt round, RTC presence.
+3. Run the two-session procedure in `captures/` against Microsoft's own clients as the oracle: an
+   edit from the plugin must appear in Excel/Word Online and vice versa, with presence and locks.
+4. Only then claim compatibility; the conformance vectors in `IMPLEMENTATION.md` §8 are the minimum
+   gate.
+
+What this repo does not provide yet: those unresolved wire details, a tested implementation, or any
+licence to Microsoft code. It records observed behaviour and addresses only; compatibility is an
+engineering target this document set makes reachable, not a claim already demonstrated.

@@ -9,7 +9,7 @@ plus the desktop handoff path.
   (SignalR/WebSocket), desktop Cobalt batches, `ms-excel:`/`ms-word:` URI grammar, Cobalt byte
   layout (code-derived), evidence index and unknowns.
 - `APPLICATIONS.md` — which patterns here are useful for a WordCraft (text) or GridCraft
-  (spreadsheet) collaborative-editing plugin, and which parts not to copy.
+  (spreadsheet) collaborative-editing plugin, and the path to full Microsoft 365 compatibility.
 - `IMPLEMENTATION.md` — build sheet for an interoperable client: roles, state machines, RTC hub
   methods, Cobalt codec, conformance vectors, and the list of gaps that block full interop.
 - `reference/cobalt_header.py` — executable codec for the derived Cobalt node-header forms, with the
