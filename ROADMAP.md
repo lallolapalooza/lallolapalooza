@@ -29,6 +29,23 @@ built on that surface (see `APPLICATIONS.md`).
 Work happens in forks (`lallolapalooza/gridcraft`, `lallolapalooza/wordcraft`) on branch
 `feat/office-addin-collab`; branches and PR bodies are prepared but **not pushed** until authorized.
 
+## Prior art (searched 2026-12-01)
+
+No add-in-support PRs/issues exist in `storytold/gridcraft` or `storytold/wordcraft` (queries:
+`add-in`, `addin`, `task pane`, `Office.js`, `manifest`, `embed`, `iframe`; org-wide PR/issue search;
+code search). Adjacent work:
+
+- Plug-in PRs #4486 (GridCraft) / #7021 (WordCraft), closed drafts — command plug-ins (RFC-0046),
+  useful for manifest/loader conventions, not add-in hosting.
+- OOXML passthrough already preserves `webextensiontaskpanes`/`wetp:taskpanes` parts
+  (`crates/xlsx/src/passthrough.rs`, `crates/docx/tests/it/passthrough.rs`) — documents round-trip
+  add-in task panes, but no host runs them.
+- RFC-0023 (web runtime: tier store, worker host, runtime) is the web-tab substrate, not an add-in
+  model; add-in hosting composes on top of it.
+
+So the two add-in-support PRs are new work; they should cite the plug-in PRs for loader conventions
+and RFC-0023 for runtime boundaries.
+
 ## Open items
 
 - Close the `[UNK]` items in `IMPLEMENTATION.md` §7 and `cobalt-subrequests.md`.
