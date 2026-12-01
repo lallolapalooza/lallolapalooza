@@ -41,9 +41,9 @@ def validate(path: str) -> list:
         src = ds.find("o:SourceLocation", NS)
         if src is None or not (src.get("DefaultValue") or "").startswith("https://"):
             errs.append("SourceLocation must be an https URL")
-        perms = ds.find("o:Permissions", NS)
-        if perms is None or perms.text not in ("ReadDocument", "ReadWriteDocument"):
-            errs.append("Permissions must be ReadDocument or ReadWriteDocument")
+    perms = root.find("o:Permissions", NS)
+    if perms is None or (perms.text or "").strip() not in ("ReadDocument", "ReadWriteDocument"):
+        errs.append("Permissions (child of OfficeApp) must be ReadDocument or ReadWriteDocument")
     return errs
 
 
@@ -60,8 +60,8 @@ SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
   <Hosts><Host Name="Workbook"/></Hosts>
   <DefaultSettings>
     <SourceLocation DefaultValue="https://localhost:3000/taskpane.html"/>
-    <Permissions>ReadWriteDocument</Permissions>
   </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
 </OfficeApp>
 """
 

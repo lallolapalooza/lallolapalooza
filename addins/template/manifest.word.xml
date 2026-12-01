@@ -11,6 +11,6 @@
   <Hosts><Host Name="Document"/></Hosts>
   <DefaultSettings>
     <SourceLocation DefaultValue="https://localhost:3000/taskpane.html"/>
-    <Permissions>ReadWriteDocument</Permissions>
   </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
 </OfficeApp>
