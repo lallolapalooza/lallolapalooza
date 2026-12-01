@@ -831,3 +831,4 @@ expected to be the Word flavour of the same batch format.
 | AugLoop annotations | names + keepalive fields | partial | keepalive JSON | good |
 | SignalR handshake/frames | protocol (§10.10) | message types | no capture | protocol-level |
 | Word WOPI batch | URL + perfTags | op names | no body | unresolved, recipe given |
+

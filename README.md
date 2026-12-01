@@ -10,6 +10,12 @@ plus the desktop handoff path.
   layout (code-derived), evidence index and unknowns.
 - `captures/` — live two-session capture notes and request logs (added as captures complete).
 
+## Related
+
+- Published gist (byte-identical snapshot of `PROTOCOL-SPEC.md`):
+  https://gist.github.com/lallolapalooza/dd022db03daca2aae474e0a4a192e97b
+- Mapping between the gist and this repository: [`GIST.md`](GIST.md)
+
 ## Status
 
 - Static + passive evidence: complete (see `PROTOCOL-SPEC.md`).
