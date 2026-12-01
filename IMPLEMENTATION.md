@@ -39,11 +39,12 @@ GetRangeContent*, SetCalculationOptions, SetRichTextCell}`, `x-aad-token` on `Ge
 1. Same host redirect, cluster `*-word-edit.officeapps.live.com`.
 2. Batch/presence/content: `POST /we/OneNote.ashx?perfTag=<op>_<n>&qs=WOPIsrc=<enc>`
    (`GetChanges_new_1`, `EditorsTable_1`, `GetDocumentComponentMetrics_1`).
-3. Response envelope (observed):
-   `{"Responses":[[<count?>, {"OperationId":1,"StatusCode":0,"RawCellStorageErrorCode":"",
+3. Response envelope (observed, verbatim):
+   `{"Responses":[[2, {"OperationId":1,"StatusCode":0,"RawCellStorageErrorCode":"",
    "ServerPageStatsTrace":"","PartMergeInfo":0,"RootCellId":"null","AvailableFileAccess":1,
    "RevisionList":[],"PinRevisionForAugLoopResponse":0,"LastSavedToHostRevisionSequenceNumber":1}]]}`
-   (treat field meanings as observed names; `RevisionList` is the change carrier).
+   First tuple element observed as `2`; its meaning is **[UNK]** (subrequest count or status class).
+   Field names are observed; `RevisionList` as change carrier is **[INF]** (empty in a no-change poll).
 4. Real-time: `GET /rtc2/findsession?qs=WOPIsrc=…&access_token=<JWT>` then SignalR negotiate at
    `/rtc2/rtchub/negotiate` (client base `/rtc2/`, hub `/rtc2/signalr`).
    Hub methods observed in the client:

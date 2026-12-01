@@ -23,6 +23,9 @@ with the harness; no network interception or TLS mitm was used.
   LastSavedToHostRevisionSequenceNumber}]]}`.
 - Peer session rendered the other session's caret (presence), consistent with the RTC/SignalR plane
   documented in `../PROTOCOL-SPEC.md`.
+- Hub methods read from the client bundle: client→server `GetCompletePersistentStateWithMetadata`,
+  `SendUpdateNotification`, `UpdateClientInfo`, `UpdatePersistentState`; server→client
+  `persistentStateUpdated`, `persistentStateCleared`, `presenceUpdated`, `updateNotification`.
 
 ## Limits
 
