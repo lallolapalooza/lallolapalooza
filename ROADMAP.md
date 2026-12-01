@@ -29,11 +29,26 @@ built on that surface (see `APPLICATIONS.md`).
 Work happens in forks (`lallolapalooza/gridcraft`, `lallolapalooza/wordcraft`) on branch
 `feat/office-addin-collab`; branches and PR bodies are prepared but **not pushed** until authorized.
 
-## Prior art (searched 2026-12-01)
+## Prior art (searched 2026-12-01, corrected)
 
-No add-in-support PRs/issues exist in `storytold/gridcraft` or `storytold/wordcraft` (queries:
-`add-in`, `addin`, `task pane`, `Office.js`, `manifest`, `embed`, `iframe`; org-wide PR/issue search;
-code search). Adjacent work:
+**Existing add-in-support PRs found after the first search** (the GitHub search queries missed them;
+enumeration by listing PRs found them):
+
+- `storytold/gridcraft#1123` — “Gaps #21: add-ins, Office add-ins, VBA through an add-in, live
+  co-editing and document chat” (open, 138 files, +33.8k; author sirmmo; branch
+  `sirmmo/gridcraft:feat/plugin-host`). Implements plugin functions/commands, Office manifests →
+  task panes via `office.sync`, `crates/office-js` (Rust/wasm Office.js replacement), VBA, live
+  co-editing/chat.
+- `storytold/wordcraft#2586` — same system for WordCraft (open, 148 files, +31.2k; branch
+  `sirmmo/wordcraft:feat/plugin-host`).
+- `storytold/deckcraft#919` — same system for DeckCraft.
+- Cross-app specs: `sirmmo/craft-collab` (protocol 2, conformance kit, transports).
+
+Consequence: our standalone add-in branches are superseded. The work pivots to **improvement PRs**
+based on `sirmmo/*:feat/plugin-host`, targeting gaps in manifest validation, permission enforcement,
+task-pane sandbox identity, Office.js API breadth, bridge error semantics, docs and tests.
+
+Earlier (now corrected) adjacent work:
 
 - Plug-in PRs #4486 (GridCraft) / #7021 (WordCraft), closed drafts — command plug-ins (RFC-0046),
   useful for manifest/loader conventions, not add-in hosting.
