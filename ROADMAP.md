@@ -61,6 +61,12 @@ Earlier (now corrected) adjacent work:
 So the two add-in-support PRs are new work; they should cite the plug-in PRs for loader conventions
 and RFC-0023 for runtime boundaries.
 
+## Improvement branches (post-pivot)
+
+See `IMPROVEMENTS.md`: GridCraft improvements are verified locally (8 commits over
+`sirmmo/gridcraft:feat/plugin-host`); WordCraft is in progress over
+`sirmmo/wordcraft:feat/plugin-host`. Push gates remain closed.
+
 ## Open items
 
 - Close the `[UNK]` items in `IMPLEMENTATION.md` §7 and `cobalt-subrequests.md`.

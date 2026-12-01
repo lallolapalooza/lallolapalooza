@@ -19,6 +19,7 @@ to both names.
   layout (code-derived), evidence index and unknowns.
 - `ADDIN-HOST.md` — bridge contract between an Office-style task pane and a host app (methods,
   events, collaboration envelope, conformance cases).
+- `IMPROVEMENTS.md` — improvement branches over the existing upstream add-in PRs and their status.
 - `ROADMAP.md` — workstreams, the GridCraft/WordCraft add-in basis PRs, and the push gate.
 - `APPLICATIONS.md` — which patterns here are useful for a WordCraft (text) or GridCraft
   (spreadsheet) collaborative-editing plugin, and the path to full Microsoft 365 compatibility.
