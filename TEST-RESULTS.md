@@ -47,6 +47,22 @@ Evidence:
 4. Handlers removed afterwards; `HKCR\ms-excel` and `HKCR\ms-word` are back to
    `protocolhandler.exe "%1"`.
 
+## Test 3 — coauthoring write (no sideload, no file replace)
+
+Captured the live mutation with mitmproxy (temporary `--proxy-server=127.0.0.1:8080`,
+`--ignore-certificate-errors`; CA not installed, proxy removed, Chrome restarted normally afterwards).
+
+| Step | Evidence |
+|---|---|
+| Capture | `POST …/EwaInternalWebService.json/SetRichTextCell?waccluster=PUS9`, full `context` + `setCellParameters` |
+| Replay | same URL/headers (session cookies, `x-key`, `x-aadtoken`, `x-accesstoken`, session id/token), body rewritten for row 11 |
+| Response | `200`, `EwaResult.Errors: []`, `Decision: 1` |
+| Open tab | showed `local-coauth` in A12 while open — no reload |
+| Persistence | stored file `ETag …8` unchanged after 20 s; the write lives in the coauth session until the editor saves |
+
+Protocol documented in `addins/collab/docs/coauthoring.md`; builder `buildSetCellRequest` is covered by
+tests.
+
 ## Caveats
 
 - Tests 1 used **fresh OneDrive documents** (`_collab-test.xlsx`, `_collab-test.docx`) because the

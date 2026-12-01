@@ -80,6 +80,9 @@ Two write paths exist, and they are deliberately different:
   (`base`/`knowledge`/`ops`, bearer token, `x-doc-session-id`) and never uploads a document.
   A `409` returns the remote ops and the new base; the caller applies them and retries once.
 
+A captured browser-session mutation (`SetRichTextCell`) and its field schema are documented in
+`docs/coauthoring.md`; `src/wac-coauth.js` replays it with the signed-in browser's cookies/headers.
+
 The host endpoint is intentionally not implemented here: it must hold the credential and speak the
 service's coauthoring protocol. Whole-file saves (the earlier test path) conflict with an open
 online session; this writer is the fix.
