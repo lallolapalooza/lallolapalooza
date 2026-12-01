@@ -1,0 +1,35 @@
+{
+  "document": "Word document (<document.docx>), two browser sessions of the same signed-in user",
+  "method": "Chrome relay: tab A and tab B on the same Doc.aspx URL; traffic captured per tab",
+  "edit": {
+    "action": "focus body, Ctrl+End, type marker",
+    "sessionA_observed_ops": [
+      { "m": "POST", "p": "/we/OneNote.ashx?perfTag=GetChanges_new_1", "s": 200 },
+      { "m": "POST", "p": "/we/OneNote.ashx?perfTag=GetChanges_new_1", "s": 200 }
+    ],
+    "sessionB_observed_ops": [
+      { "m": "POST", "p": "/we/OneNote.ashx?perfTag=GetChanges_new_1", "s": 200 },
+      { "m": "POST", "p": "/we/OneNote.ashx?perfTag=GetChanges_new_1", "s": 200 }
+    ]
+  },
+  "observed_response_sample": {
+    "kind": "WOPI batch response body, perfTag=GetChanges_new_1 (identical shape for both sessions)",
+    "body": {
+      "Responses": [[2, {
+        "OperationId": 1,
+        "StatusCode": 0,
+        "RawCellStorageErrorCode": "",
+        "ServerPageStatsTrace": "",
+        "PartMergeInfo": 0,
+        "RootCellId": "null",
+        "AvailableFileAccess": 1,
+        "RevisionList": [],
+        "PinRevisionForAugLoopResponse": 0,
+        "LastSavedToHostRevisionSequenceNumber": 1
+      }]]
+    }
+  },
+  "presence": "Peer tab rendered the other session's caret/selection in the document body (observed in screenshot).",
+  "result": "Word client polls /we/OneNote.ashx with perfTag=GetChanges_new_1 per session; each response carries a Responses array of per-operation status plus revision cursor fields. Real-time presence is delivered by the RTC channel (rtc2/signalr).",
+  "caveat": "Document text was not permanently modified (word count unchanged 3829; Ctrl+Z applied)."
+}

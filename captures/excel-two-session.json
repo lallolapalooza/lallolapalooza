@@ -1,0 +1,26 @@
+{
+  "document": "Excel workbook (<workbook.xlsx>), two browser sessions of the same signed-in user",
+  "method": "Chrome relay: tab A edits F30, tab B is a second tab on the same Doc.aspx URL; request metadata captured per tab",
+  "clusters": { "A": "PUS3", "B": "GUK4" },
+  "edit": {
+    "action": "select F30, F2, type 'collab-probe-1201', Enter",
+    "sessionA_observed_ops": [
+      { "m": "POST", "p": "/x/_vti_bin/EwaInternalWebService.json/SetRichTextCell?waccluster=PUS3", "s": 200, "note": "cell write RPC" },
+      { "m": "POST", "p": "/x/_vti_bin/EwaInternalWebService.json/DoPendingMerge?waccluster=PUS3", "s": 200 },
+      { "m": "POST", "p": "/x/_vti_bin/EwaInternalWebService.json/UpdatePresenceUsersV2?waccluster=PUS3", "s": 200 },
+      { "m": "GET", "p": "/x/_vti_bin/EwaInternalWebService.json/GetSessionStatus", "s": 200, "note": "poll, repeated" },
+      { "m": "GET", "p": "/x/_vti_bin/DynamicGridContent.json/GetRangeContentJson", "s": 200 },
+      { "m": "GET", "p": "/x/_vti_bin/DynamicGridContent.json/GetFloatingObjectsV2", "s": 200 }
+    ],
+    "sessionB_observed_ops": [
+      { "m": "GET", "p": "/x/_vti_bin/EwaInternalWebService.json/GetSessionStatus", "s": 200, "note": "collaboration state poll; server event version advances" },
+      { "m": "POST", "p": "/x/_vti_bin/EwaInternalWebService.json/DoPendingMerge?waccluster=GUK4", "s": 200, "note": "peer merges A's change" },
+      { "m": "GET", "p": "/x/_vti_bin/DynamicGridContent.json/GetRangeContentJson", "s": 200, "note": "peer re-fetches affected range" },
+      { "m": "GET", "p": "/x/_vti_bin/DynamicGridContent.json/GetFloatingObjectsV2", "s": 200 },
+      { "m": "POST", "p": "/x/_vti_bin/EwaInternalWebService.json/UpdatePresenceUsersV2?waccluster=GUK4", "s": 200 },
+      { "m": "POST", "p": "/x/_vti_bin/EwaInternalWebService.json/UploadLatencyTelemetryV2?waccluster=GUK4", "s": 200 }
+    ]
+  },
+  "result": "Session B displayed 'collab-probe-1201' in F30 without reload (rendered update observed in screenshot), proving server-mediated propagation; no peer-to-peer traffic between tabs.",
+  "caveat": "Test value left in F30 of the workbook after automated Delete/Undo failed; remove manually."
+}
