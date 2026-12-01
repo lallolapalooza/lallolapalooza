@@ -21,8 +21,10 @@ to both names.
   (spreadsheet) collaborative-editing plugin, and the path to full Microsoft 365 compatibility.
 - `IMPLEMENTATION.md` — build sheet for an interoperable client: roles, state machines, RTC hub
   methods, Cobalt codec, conformance vectors, and the list of gaps that block full interop.
-- `reference/cobalt_header.py` — executable codec for the derived Cobalt node-header forms, with the
-  observed byte vectors asserted (`A5`, `55`, `05`).
+- `CONFORMANCE.md` — URI, header-byte, envelope and session-rule vectors plus the interop gate.
+- `reference/office_uri.py` — `ms-excel:`/`ms-word:` URI parser and builder (round-trip tested).
+- `reference/cobalt_header.py` — executable codec for the derived Cobalt node-header forms (encode and
+  decode), with the observed byte vectors asserted (`A5`, `55`, `05`).
 - `captures/` — live two-session capture notes and request logs.
 
 ## Related
