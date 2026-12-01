@@ -17,6 +17,7 @@ to both names.
 - `PROTOCOL-SPEC.md` — consolidated specification: WOPI bootstrap, browser RPC/presence, Word RTC
   (SignalR/WebSocket), desktop Cobalt batches, `ms-excel:`/`ms-word:` URI grammar, Cobalt byte
   layout (code-derived), evidence index and unknowns.
+- `ROADMAP.md` — workstreams, the GridCraft/WordCraft add-in basis PRs, and the push gate.
 - `APPLICATIONS.md` — which patterns here are useful for a WordCraft (text) or GridCraft
   (spreadsheet) collaborative-editing plugin, and the path to full Microsoft 365 compatibility.
 - `IMPLEMENTATION.md` — build sheet for an interoperable client: roles, state machines, RTC hub
