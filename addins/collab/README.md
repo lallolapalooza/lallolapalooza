@@ -69,6 +69,21 @@ accepted batches, not ops.
   250 ms (`wait` can only lower that) and wakes early on publish.
 - Ops are `{kind, ...}`; the adapter implements `cell.set`, `cell.clear`, and `text.insert`.
 
+## Coauthoring mode
+
+Two write paths exist, and they are deliberately different:
+
+- **Embedded** (pane inside Excel/Word Online): edits go through Office.js (`Excel.run`/`Word.run`),
+  so the host coauthors them natively — no file replacement.
+- **Host** (pane inside GridCraft/WordCraft): the host exposes a coauthoring endpoint and a token
+  (WOPI/Cobalt or Graph). `src/coauth.js` sends incremental, revision-checked batches
+  (`base`/`knowledge`/`ops`, bearer token, `x-doc-session-id`) and never uploads a document.
+  A `409` returns the remote ops and the new base; the caller applies them and retries once.
+
+The host endpoint is intentionally not implemented here: it must hold the credential and speak the
+service's coauthoring protocol. Whole-file saves (the earlier test path) conflict with an open
+online session; this writer is the fix.
+
 ## Limits
 
 Development relay, in-memory only:
