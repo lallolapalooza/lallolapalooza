@@ -23,6 +23,8 @@ to both names.
   methods, Cobalt codec, conformance vectors, and the list of gaps that block full interop.
 - `CONFORMANCE.md` — URI, header-byte, envelope and session-rule vectors plus the interop gate.
 - `reference/office_uri.py` — `ms-excel:`/`ms-word:` URI parser and builder (round-trip tested).
+- `reference/` — executable reference modules (`office_uri.py`, `cobalt_header.py`, `wac_envelope.py`,
+  `word_batch.py`); see `reference/README.md`.
 - `reference/cobalt_header.py` — executable codec for the derived Cobalt node-header forms (encode and
   decode), with the observed byte vectors asserted (`A5`, `55`, `05`).
 - `captures/` — live two-session capture notes and request logs.
