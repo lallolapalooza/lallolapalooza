@@ -18,12 +18,13 @@ Status as of this commit is local-only: nothing here has been pushed since the l
 
 | Workstream | Basis | Deliverable |
 |---|---|---|
-| Office Add-in for GridCraft | PR #3613 (authoritative collab, `copoka/gridcraft:feature/realtime-collaboration`), #3220 (P2P simple-sync, open), plug-in precedent #4486 | `addins/collab/` (manifest + task pane) + host bridge in `apps/gridcraft-web` |
-| Office Add-in for WordCraft | PR #7747 (`copoka/wordcraft:feat/collab-adapter`, RFC-0020 adapter + conformance cases), plug-in precedent #7021 | `addins/collab/` (manifest + task pane) + host bridge in `apps/wordcraft-web` |
+| Office add-in support for GridCraft | Plug-in precedent #4486 (loader/manifest conventions); no add-in PR exists upstream | host that loads any manifest + Office.js-compatible document API in `apps/gridcraft-web`, examples in `addins/examples/` |
+| Office add-in support for WordCraft | Plug-in precedent #7021; no add-in PR exists upstream | host that loads any manifest + Office.js-compatible document API in `apps/wordcraft-web`, examples in `addins/examples/` |
 
-Both targets implement the Office Add-ins reference (manifest, task pane, Office.js `Excel.run` /
-`Word.run` surface) and join the app's collaboration session, so a GridCraft/WordCraft add-in is
-fully compatible with the Office add-in model described in `APPLICATIONS.md`.
+The PRs deliver **general add-in support**, not a collaboration feature: any Office add-in manifest
+loads, the pane runs sandboxed, and the bridge exposes the document (read/write per manifest
+Permissions) through an Office.js-compatible surface. Collaboration is a later, separate use case
+built on that surface (see `APPLICATIONS.md`).
 
 Work happens in forks (`lallolapalooza/gridcraft`, `lallolapalooza/wordcraft`) on branch
 `feat/office-addin-collab`; branches and PR bodies are prepared but **not pushed** until authorized.

@@ -67,6 +67,7 @@ must speak it:
 | Real-time plane | SignalR Core over WebSocket; hub methods and events | §9.2, §10.5, §10.10, captures | payload schemas per hub method |
 | Content sync (desktop) | Cobalt batches, subrequest vocabulary, knowledge vectors, schema 14 | §4, §10.6, §10.8, `cobalt-wire.md` | 32-byte record fields, manifest records |
 | Handoff | `ms-excel:`/`ms-word:` grammar, `protocolhandler.exe`, `MSO.DLL` grammar ownership | §3, §9.5, §10.1 | Word client-side builder |
+| Add-in surface | host loads any manifest; Office.js-compatible read/write over the document per permissions | `ADDIN-HOST.md`, `addins/template/` | full API breadth (tables, charts, styles) |
 
 Path to demonstrated compatibility:
 
