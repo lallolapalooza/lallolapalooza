@@ -5,8 +5,9 @@ The published gist is the **canonical snapshot of the specification** and is kep
 
 - Gist: https://gist.github.com/lallolapalooza/dd022db03daca2aae474e0a4a192e97b
 - Gist file: `lallolapalooza.md`
-- Repository copy: `PROTOCOL-SPEC.md`
-- SHA-256 (both): `05ee4d1f3c9a1ce5db4a33ebb3559bbadaaf902f6cbc4f0699396085fd52b6cc`
+- Repository copy of the gist content: `lallolapalooza.md` (verbatim, byte-identical)
+- Specification copy used by the rest of the repo: `PROTOCOL-SPEC.md` (same bytes)
+- SHA-256 (all three): `05ee4d1f3c9a1ce5db4a33ebb3559bbadaaf902f6cbc4f0699396085fd52b6cc`
 
 ## How the gist maps to this repository
 
@@ -25,6 +26,6 @@ The published gist is the **canonical snapshot of the specification** and is kep
 
 ## Sync rule
 
-The gist is a snapshot for sharing; this repository is the working copy. Any change to
-`PROTOCOL-SPEC.md` is followed by updating the gist so the two hashes stay equal, and `GIST.md`
-records the new hash.
+The gist content is committed verbatim as `lallolapalooza.md`; `PROTOCOL-SPEC.md` is the same bytes
+under the name the rest of the repo links to. Any change to the specification updates all three
+(repo copies + gist) so the hashes stay equal, and `GIST.md` records the new hash.

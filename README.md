@@ -12,7 +12,7 @@ plus the desktop handoff path.
 
 ## Related
 
-- Published gist (byte-identical snapshot of `PROTOCOL-SPEC.md`):
+- Published gist, committed verbatim as [`lallolapalooza.md`](lallolapalooza.md) (same bytes as `PROTOCOL-SPEC.md`):
   https://gist.github.com/lallolapalooza/dd022db03daca2aae474e0a4a192e97b
 - Mapping between the gist and this repository: [`GIST.md`](GIST.md)
 
