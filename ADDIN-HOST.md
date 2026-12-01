@@ -1,8 +1,9 @@
 # Add-in host bridge contract (GridCraft / WordCraft)
 
-Task panes and host apps are separate frames. This contract is the minimum a host must implement so
-an Office-style task pane can read and edit the document and join a collaboration session. It is
-deliberately small and versioned; extend rather than break.
+Task panes are untrusted frames. This contract is the minimum a host implements so an Office-style
+add-in can **read and write the document** subject to its manifest `Permissions`. It is generic: no
+method here is specific to any one add-in, and the collaboration use case is a later layer built on
+this surface.
 
 ## Transport
 
@@ -13,53 +14,77 @@ deliberately small and versioned; extend rather than break.
   "method": "<name>", "params": {}, "result": {}, "error": {"code": "", "message": ""} }
 ```
 
-Host validates `origin` against the add-in's manifest `AppDomains`/`SourceLocation`; task pane
-ignores messages from other origins.
+Host validates the message source (frame identity + per-frame token; `event.origin` is `"null"` for a
+sandboxed opaque-origin pane) and the manifest's `AppDomains`. Task pane ignores all other senders.
 
-## Methods (request → response)
+## Document API (ReadDocument = read methods, ReadWriteDocument = read + write)
+
+### Common
 
 | Method | Params | Result | Office.js analogue |
 |---|---|---|---|
-| `hello` | `{protocol:1}` | `{host:"Excel"\|"Word", locale, capabilities:[…]}` | `Office.onReady` |
+| `hello` | `{protocol:1}` | `{host:"Excel"\|"Word", locale, permissions, methods:[…]}` | `Office.onReady` |
 | `doc.getSelection` | `{}` | `{address?, values?, text?}` | `getSelectedRange` / `getSelection` |
-| `doc.setRange` | `{address, values}` | `{ok:true}` | `Range.values = …` |
-| `doc.insertText` | `{at?, text}` | `{ok:true}` | `Range.insertText` |
-| `doc.applyOps` | `{ops:[{kind, payload}]}` | `{applied:n, seq}` | batch apply for remote ops |
-| `collab.join` | `{documentId, sessionId?, token}` | `{sessionId, peerId, seq}` | (app extension) |
-| `collab.leave` | `{sessionId}` | `{ok:true}` | — |
+| `doc.onChanged` | `{enabled:true}` | `{ok:true}` (events follow) | `onChanged` |
+
+### Excel (host `Workbook`)
+
+| Method | Params | Result |
+|---|---|---|
+| `workbook.getActiveWorksheet` | `{}` | `{name}` |
+| `workbook.getWorksheets` | `{}` | `{worksheets:[{name, index}]}` |
+| `range.get` | `{sheet?, address}` | `{address, values, formulas?, numberFormats?, text?}` |
+| `range.set` | `{sheet?, address, values?\|formulas?\|numberFormats?}` | `{ok:true}` |
+| `range.insert` | `{sheet?, address, shift:"down"\|"right"}` | `{ok:true}` |
+| `range.delete` | `{sheet?, address, shift:"up"\|"left"}` | `{ok:true}` |
+| `range.clear` | `{sheet?, address, applyTo:"contents"\|"formats"\|"all"}` | `{ok:true}` |
+| `names.list` | `{}` | `{names:[{name, refersTo}]}` |
+| `tables.list` | `{}` | `{tables:[{name, sheet, address}]}` (if the model exposes tables) |
+
+### Word (host `Document`)
+
+| Method | Params | Result |
+|---|---|---|
+| `body.getText` | `{}` | `{text}` |
+| `body.getParagraphs` | `{start?, count?}` | `{paragraphs:[{index, text, style?}]}` |
+| `range.get` | `{start, end}` | `{text, bold?, italic?, style?}` |
+| `range.set` | `{start, end, text?, bold?, italic?, style?}` | `{ok:true}` |
+| `range.insert` | `{at, text, location:"before"\|"after"\|"replace"}` | `{ok:true}` |
+| `range.delete` | `{start, end}` | `{ok:true}` |
+| `search` | `{query, matchCase?}` | `{matches:[{start,end,text}]}` |
+| `styles.list` | `{}` | `{styles:[…]}` (if the model exposes styles) |
 
 ## Events (host → pane)
 
 | Event | Payload |
 |---|---|
-| `doc.changed` | `{seq, ops:[…], origin:"local"\|"remote"\|"undo"}` |
-| `collab.presence` | `{users:[{peerId,name,color,selection}], version}` |
-| `collab.state` | `{seq, status:"connected"\|"reconnecting"\|"closed", reason?}` |
+| `doc.changed` | `{revision, origin:"local"\|"remote"\|"undo", hints:{sheet?, address?, paragraph?}}` |
+| `doc.selectionChanged` | `{address?, text?}` |
+| `host.state` | `{status:"ready"\|"busy"\|"denied", reason?}` |
 
-## Collaboration envelope
+## Permissions
 
-Ops exchanged between peers (through the host's relay/adapter) carry:
-
-```json
-{ "v": 1, "doc": "<documentId>", "sid": "<sessionId>", "seq": 42,
-  "author": "<peerId>", "base": 41, "ops": [ { "kind": "cell.set", "payload": {} } ] }
-```
-
-Rules: `seq` strictly increases per author; receivers apply only when `base` matches their last
-applied sequence or the host can rebase (host responsibility); idempotent replay by `(author, seq)`;
-presence is out-of-band and never blocks document ops.
+- `ReadDocument`: `doc.*`, `range.get`, `body.*`, `search`, list methods; every write returns
+  `{"error":{"code":"permission_denied"}}` **before** touching the document.
+- `ReadWriteDocument`: all methods above.
+- Consent is per manifest `Id` and re-asked when `Permissions` change.
+- `hello.methods` advertises only what the granted scope allows.
 
 ## Conformance cases
 
-1. `hello` returns the host and capabilities; pane renders host name.
-2. `doc.getSelection` on an empty selection returns an empty payload, not an error.
-3. A local edit from the pane produces `doc.changed` with `origin:"local"` and a new `seq`.
-4. Applying a remote op batch yields `doc.changed` with `origin:"remote"`; a duplicate `(author,seq)`
-   is ignored.
-5. `collab.join` twice returns the same `sessionId` and a stable `peerId` per pane instance.
-6. Origin checks reject messages from a non-manifest origin.
+1. `hello` returns host, permissions and the permitted method list.
+2. ReadDocument: `range.set` / `range.insert` / `body`-write return `permission_denied` and the
+   document revision is unchanged.
+3. ReadWriteDocument: `range.set` then `range.get` round-trips values and formulas; an edit is one
+   undo step and raises `doc.changed` with `origin:"local"`.
+4. `doc.getSelection` on an empty selection returns an empty payload, not an error.
+5. `range.insert`/`range.delete` shift neighbouring content according to the parameter.
+6. Events reach only the frame that registered, with the pane's token.
+7. A manifest with an unknown `Permissions` value or an HTTP `SourceLocation` is rejected before the
+   pane is created.
 
-## Status
+## Out of scope here
 
-Contract draft for the in-progress GridCraft/WordCraft add-in workstreams (`ROADMAP.md`); hosts may
-implement a subset behind a feature flag, but the message shapes above are the compatibility surface.
+Collaboration (sessions, presence, operation exchange) is a separate layer and is not part of this
+bridge or of the add-in-support PRs. A future collaborative add-in would be one consumer of this
+document API.
