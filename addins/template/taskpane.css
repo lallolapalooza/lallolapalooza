@@ -1,0 +1,5 @@
+body { font: 13px/1.45 system-ui, sans-serif; margin: 12px; }
+h1 { font-size: 16px; margin: 0 0 8px; }
+h2 { font-size: 13px; margin: 16px 0 6px; }
+button { margin: 4px 4px 4px 0; }
+#log { white-space: pre-wrap; font-size: 11px; color: #555; }

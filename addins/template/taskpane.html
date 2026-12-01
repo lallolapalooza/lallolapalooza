@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Collaborative Editing</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css"/>
+</head>
+<body>
+  <main>
+    <h1>Collaborative Editing</h1>
+    <p id="host">host: -</p>
+    <label>Session <input id="session" placeholder="session id"/></label>
+    <button id="connect">Connect</button>
+    <button id="push">Send selection</button>
+    <h2>Participants</h2>
+    <ul id="presence"></ul>
+    <pre id="log"></pre>
+  </main>
+  <script src="taskpane.js"></script>
+</body>
+</html>
