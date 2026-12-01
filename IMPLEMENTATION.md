@@ -100,8 +100,10 @@ Element fixed part: `ExtendedGUID` 20 B (`0x00` null, `0x80` + 0x14 raw), `Seria
 
 ## 7. What blocks full interop (must capture before claiming compatibility)
 
-- Subrequest payload bytes (32-byte record field identities) — `cobalt-subrequests.md`.
-- Manifest/scaffold wire records (no reachable serialiser found).
+- Subrequest record: 32-byte layout, wire order `B(20-byte GUID+u32) → token u64 → 0`, node type 4,
+  `0xA5` terminator, and kind→op table are now derived in `cobalt-subrequests.md`; remaining
+  `[UNK]`: per-kind body bytes, key-u32 meaning, kinds 0–3 key composition, `rt*` serialisers.
+- Manifest/scaffold wire records (no reachable serialiser found; refs in `cobalt-subrequests.md`).
 - `rt*` subrequest bytes.
 - Word batch request body (`OneNote.ashx` POST) and operation ids beyond `GetChanges`.
 - RTC hub payload schemas and the WebSocket frame stream.

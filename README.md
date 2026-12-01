@@ -27,6 +27,8 @@ to both names.
   `word_batch.py`); see `reference/README.md`.
 - `reference/cobalt_header.py` — executable codec for the derived Cobalt node-header forms (encode and
   decode), with the observed byte vectors asserted (`A5`, `55`, `05`).
+- `cobalt-subrequests.md` — 32-byte Cobalt subrequest record layout, wire encoding and op table
+  (decompiled, with remaining unknowns).
 - `captures/` — live two-session capture notes and request logs.
 
 ## Related
