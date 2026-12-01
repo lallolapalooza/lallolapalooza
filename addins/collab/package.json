@@ -1,0 +1,9 @@
+{
+  "name": "craft-collab-addin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "relay": "node dev-relay.mjs"
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>GridCraft Collab</title>
+  <link rel="stylesheet" href="taskpane.css"/>
+</head>
+<body>
+  <main class="pane">
+    <header class="pane__header">
+      <h1>GridCraft Collab</h1>
+      <p class="host" id="host-label">host: starting…</p>
+    </header>
+
+    <section class="card" aria-labelledby="session-heading">
+      <h2 id="session-heading">Session</h2>
+      <label class="field">
+        <span>Relay URL</span>
+        <input id="relay" type="url" spellcheck="false" autocomplete="off"/>
+      </label>
+      <label class="field">
+        <span>Document</span>
+        <input id="doc" type="text" spellcheck="false" autocomplete="off" placeholder="document id"/>
+      </label>
+      <label class="field">
+        <span>Your name</span>
+        <input id="name" type="text" autocomplete="off" placeholder="name"/>
+      </label>
+      <div class="actions">
+        <button id="connect" type="button" class="primary">Connect</button>
+        <button id="disconnect" type="button" disabled>Disconnect</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="share-heading">
+      <h2 id="share-heading">Share</h2>
+      <p class="hint">Publishes the current Excel or Word selection to everyone in this document session.</p>
+      <div class="actions">
+        <button id="share" type="button" disabled>Share selection</button>
+        <button id="demo" type="button" disabled>Write test edit</button>
+      </div>
+      <p class="status" id="remote">No remote edits applied yet.</p>
+    </section>
+
+    <section class="card" aria-labelledby="people-heading">
+      <h2 id="people-heading">Participants <span class="badge" id="peer-count">0</span></h2>
+      <ul id="presence" class="presence"></ul>
+    </section>
+
+    <p class="status" id="status">Not connected.</p>
+    <p class="error" id="error" role="alert"></p>
+  </main>
+
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script type="module" src="taskpane.js"></script>
+</body>
+</html>
