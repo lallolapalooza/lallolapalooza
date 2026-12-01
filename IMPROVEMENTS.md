@@ -6,7 +6,7 @@ layer**, not a parallel implementation.
 | App | Base PR / branch | Improvement branch | Status |
 |---|---|---|---|
 | GridCraft | `storytold/gridcraft#1123`, `sirmmo/gridcraft:feat/plugin-host` @ `3e325c1` | `lallolapalooza/gridcraft:feat/office-addin-improvements` | 8 commits, local, verified |
-| WordCraft | `storytold/wordcraft#2586`, `sirmmo/wordcraft:feat/plugin-host` @ `74eaa31` | `lallolapalooza/wordcraft:feat/office-addin-improvements` | in progress |
+| WordCraft | `storytold/wordcraft#2586`, `sirmmo/wordcraft:feat/plugin-host` @ `74eaa31` | `lallolapalooza/wordcraft:feat/office-addin-improvements` | 5 commits, local, verified |
 
 ## GridCraft improvements (8 commits, +1137/−59 over base)
 
@@ -23,6 +23,19 @@ Verification (run by us): `cargo test -p gridcraft-plugin --lib office` 7/7,
 `cargo test -p gridcraft-engine --lib cmd::office` 12/12,
 `cargo test -p gridcraft-office-js --lib` 6/6,
 `cargo test -p gridcraft --bin gridcraft office_web` 4/4.
+
+## WordCraft improvements (5 commits, +376/−51 over base)
+
+| Gap closed | Effect |
+|---|---|
+| Strict manifest validation | GUID `<Id>`, required/known `<Permissions>` (no silent `Restricted`), required `<Hosts>`, refused `DOCTYPE`/unknown entities/undecodable text, present-but-invalid `<SourceLocation>` refused, https-only `<AppDomain>`s, 1 MiB parser bound |
+| Per-action permissions | `select()` needs read; `Restricted` reads only selected text + settings; `document.save()` now requires document access; refusals precede mutation and roll back the sync |
+| Pane trust | IPC accepted only from the pane's own `<SourceLocation>` origin over https (`may_send`, unit-tested), not any `<AppDomain>` it navigated to; >8 MiB messages dropped before parsing |
+| Sync timeout | `context.sync()` rejects with `Timeout` after 30 s (RichApi.Error) instead of hanging when the host never replies; shared callback + `clearTimeout` |
+| Docs | `docs/officejs.md`, `docs/plugins.md` updated with validation, permission table, origin rule, timeout |
+
+Verification (run by us): `wordcraft-plugin` 51/51, `wordcraft-engine cmd::office` 6/6,
+`wordcraft-ui-egui office_pane` 4/4, `wordcraft-office-js` 11/11.
 
 ## PR targets (when authorized)
 
