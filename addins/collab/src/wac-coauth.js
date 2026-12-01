@@ -64,3 +64,18 @@ export function buildSetCellRequest(template, { sheet, row, column, text, revisi
   p.Revision = revision;
   return { url: template.url, headers: template.headers || {}, body };
 }
+
+// Word: build a PutChanges request from a captured template by replacing a text run.
+// NOTE: the captured payload is a property-set patch keyed by ObjectId/ClassId and a revision;
+// substituting text alone is accepted by the service but does not change the document. Kept as a
+// template-rewrite helper only; see docs/coauthoring-word.md.
+export function buildWordPutChanges(template, { fromText, toText }) {
+  if (!template || !template.body) throw new Error("template with body required");
+  if (typeof fromText !== "string" || typeof toText !== "string") throw new Error("fromText/toText required");
+  if (!template.body.includes(fromText)) throw new Error("fromText not present in template");
+  return {
+    url: template.url,
+    headers: template.headers || {},
+    body: template.body.split(fromText).join(toText),
+  };
+}

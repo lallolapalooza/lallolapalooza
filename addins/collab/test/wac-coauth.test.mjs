@@ -71,3 +71,13 @@ test("buildSetCellRequest rewrites the cell while preserving the captured envelo
   assert.deepEqual(p.SetCellRanges.Ranges, [{ FirstRow: 11, FirstColumn: 0, LastRow: 11, LastColumn: 0 }]);
   assert.equal(template.body.setCellParameters.Row, 5); // original untouched
 });
+
+test("buildWordPutChanges rewrites only the captured text run", async () => {
+  const { buildWordPutChanges } = await import("../src/wac-coauth.js");
+  const template = { url: "https://x/we/OneNote.ashx?perfTag=PutChanges_new_1",
+    headers: {}, body: '{"Mode":2,"srs":[[3,{"Properties":[469769250,"old text"]}]]}' };
+  const out = buildWordPutChanges(template, { fromText: "old text", toText: "new text" });
+  assert.match(out.body, /new text/);
+  assert.match(template.body, /old text/);
+  assert.throws(() => buildWordPutChanges(template, { fromText: "absent", toText: "x" }), /not present/);
+});

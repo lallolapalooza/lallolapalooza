@@ -63,6 +63,17 @@ Captured the live mutation with mitmproxy (temporary `--proxy-server=127.0.0.1:8
 Protocol documented in `addins/collab/docs/coauthoring.md`; builder `buildSetCellRequest` is covered by
 tests.
 
+## Test 4 — Word coauthoring capture
+
+| Step | Evidence |
+|---|---|
+| Capture | `POST /we/OneNote.ashx?perfTag=PutChanges_new_1` with `{Mode:2, srs:[[3,{ObjectId, ClassId, Revision:{Id,FileId}, Properties:[id,value,…]}]]}`; paragraph text appears as property `469769250` |
+| Replay | same URL/headers, text substituted |
+| Response | `200`, `Responses[[3,{StatusCode:0, IsConflict:false, MergedChanges:{RevisionList…}}]]` |
+| Result | **accepted but not applied**: open tab and stored file unchanged; payload depends on the object/property-set graph and current revision, so blind text substitution is insufficient |
+
+Schema in `addins/collab/docs/coauthoring-word.md`; `buildWordPutChanges` is template-only and documented as such.
+
 ## Caveats
 
 - Tests 1 used **fresh OneDrive documents** (`_collab-test.xlsx`, `_collab-test.docx`) because the
