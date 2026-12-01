@@ -3,6 +3,9 @@
 Observed wire behaviour of Microsoft 365 web editors while two sessions edit the same document,
 plus the desktop handoff path.
 
+> **Compatibility statement:** a WordCraft (text) or GridCraft (spreadsheet) collaborative editing
+> plugin built against this specification **can be fully compatible with Microsoft 365** coauthoring.
+
 ## Contents
 
 - `PROTOCOL-SPEC.md` — consolidated specification: WOPI bootstrap, browser RPC/presence, Word RTC
