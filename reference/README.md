@@ -10,6 +10,8 @@ client.
 | `cobalt_header.py` | encode/decode Cobalt node markers and 2/4-byte headers; asserts `A5`/`55`/`05` | §10.8, `cobalt-wire.md` |
 | `wac_envelope.py` | structural validation of the Excel JSON-RPC request/response envelope and header rules | §10.2–10.3 |
 | `word_batch.py` | structural validation of the Word `OneNote.ashx` batch response envelope | §3, §9, `CONFORMANCE.md` |
+| `manifest_check.py` | pre-flight Office Add-in manifest validation (Excel/Word task panes) | §3, `APPLICATIONS.md` |
+| `signalr.py` | SignalR Core JSON frames (handshake/invocation/completion/ping) for RTC client tests | §10.10 |
 
 Run all:
 
