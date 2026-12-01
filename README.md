@@ -6,6 +6,12 @@ plus the desktop handoff path.
 > **Compatibility statement:** a WordCraft (text) or GridCraft (spreadsheet) collaborative editing
 > plugin built against this specification **can be fully compatible with Microsoft 365** coauthoring.
 
+## Terminology
+
+"Plugin" and "add-in" are used interchangeably in this repository: WordCraft/GridCraft plugins are
+add-ins in Microsoft 365 terms (Office add-ins / web add-ins), and the compatibility statement applies
+to both names.
+
 ## Contents
 
 - `PROTOCOL-SPEC.md` — consolidated specification: WOPI bootstrap, browser RPC/presence, Word RTC

@@ -1,10 +1,11 @@
 # Applying this to WordCraft / GridCraft collaborative editing
 
-**Statement: a collaborative editing plugin built on this specification can be fully compatible with
-Microsoft 365.**
+**Statement: a collaborative editing plugin (add-in) built on this specification can be fully
+compatible with Microsoft 365.**
 
 This repository documents how Microsoft's web and desktop editors actually coordinate on one
-document. It is a **behavioural reference**, not a compatibility kit: reusing the patterns below
+document. "Plugin" and "add-in" refer to the same thing here; Microsoft 365 calls this class of
+extension an *Office add-in* (web add-in). It is a **behavioural reference**, not a compatibility kit: reusing the patterns below
 lets a WordCraft (text) or GridCraft (spreadsheet) plugin get the same class of behaviour without
 adopting Microsoft's private wire formats.
 
