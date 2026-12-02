@@ -10,7 +10,10 @@
 - GridCraft #1123 (sirmmo) add-ins/Office add-ins/VBA/co-editing — base of our work.
 - WordCraft #2586 (sirmmo) same system.
 - Our earlier PRs: sirmmo/gridcraft#5, sirmmo/wordcraft#1 (improvements on those branches).
-- New target: PRs to `storytold/gridcraft` and `storytold/wordcraft` from `alosslessdev:feat/office-addin-improvements` (stacked on #1123/#2586).
+- Official PRs (alosslessdev head, stacked on the sirmmo branches):
+  - https://github.com/storytold/gridcraft/pull/4984
+  - https://github.com/storytold/wordcraft/pull/8297
+- Superseded and closed: sirmmo/gridcraft#5, sirmmo/wordcraft#1 (comments link the official PRs).
 
 ## Add-in
 - `repo/addins/collab`: manifest.excel/word.xml, taskpane (connect, presence, share selection, Write test edit), relay (`dev-relay.mjs`), client/adapter, 27 node tests pass.
