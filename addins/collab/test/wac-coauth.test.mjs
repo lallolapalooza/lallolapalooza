@@ -72,12 +72,24 @@ test("buildSetCellRequest rewrites the cell while preserving the captured envelo
   assert.equal(template.body.setCellParameters.Row, 5); // original untouched
 });
 
-test("buildWordPutChanges rewrites only the captured text run", async () => {
+test("buildWordPutChanges advances the revision and rewrites the text property", async () => {
   const { buildWordPutChanges } = await import("../src/wac-coauth.js");
-  const template = { url: "https://x/we/OneNote.ashx?perfTag=PutChanges_new_1",
-    headers: {}, body: '{"Mode":2,"srs":[[3,{"Properties":[469769250,"old text"]}]]}' };
+  const template = {
+    url: "https://x/we/OneNote.ashx?perfTag=PutChanges_new_1",
+    headers: {},
+    body: JSON.stringify({ Mode: 2, srs: [[3, {
+      OperationId: 1, ExpectedLatestId: "g|39",
+      Revision: { Id: "g|39", BaseId: "g|33", ExpectedLatestId: "g|33",
+        ObjectGroups: [{ Objects: [{ Properties: [335559695, "x", 469769250, "old text"] }] }] },
+    }]] }),
+  };
   const out = buildWordPutChanges(template, { fromText: "old text", toText: "new text" });
-  assert.match(out.body, /new text/);
-  assert.match(template.body, /old text/);
+  const body = JSON.parse(out.body);
+  const op = body.srs[0][1];
+  assert.equal(out.revision, "g|40");
+  assert.equal(op.Revision.Id, "g|40");
+  assert.equal(op.Revision.BaseId, "g|39");
+  assert.equal(op.ExpectedLatestId, "g|39");
+  assert.equal(op.Revision.ObjectGroups[0].Objects[0].Properties[3], "new text");
   assert.throws(() => buildWordPutChanges(template, { fromText: "absent", toText: "x" }), /not present/);
 });

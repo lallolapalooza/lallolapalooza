@@ -35,12 +35,19 @@ x-iscoauthsession / x-xhr
 - The response is `{"Responses":[[3,{OperationId, StatusCode, IsConflict, MergedChanges:{RevisionList,...}}]]}`;
   `StatusCode: 0`, `IsConflict: false` means the request was accepted for merge.
 
-## Replay status
+## Replay rules (verified live)
 
-Replaying the *same* request with the text substituted and the original session headers was accepted
-(`200`, `StatusCode 0`) but the edit did not surface in the open tab or the stored file. The payload
-depends on the object graph and revision knowledge (`Revision.Id` sequence, `ObjectId`, property-set
-membership), so a blind text substitution is insufficient: reimplement by patching the correct
-object/property set and using the current revision, or by letting the client produce the request.
+The payload is a **full revision manifest**, not a patch of the stored text. To write:
 
-The accepted-but-ignored response is recorded in `TEST-RESULTS.md`.
+1. Take the most recent captured `PutChanges` body for the document.
+2. `BaseId` and `ExpectedLatestId` (on both the operation and `Revision`) := the current `Revision.Id`.
+3. `Revision.Id` := `<same lineage guid>|<seq + 1>`.
+4. Rewrite the paragraph text property (id `469769250`) in the object that carries it.
+5. POST with the original URL, session headers and cookies.
+
+Response confirms the stamp: `RevisionId: "<guid>|<seq+1>"`, `RevisionSequenceNumber`, `IsConflict: false`.
+
+Verified end-to-end: replay appended `-R`; the **open Word Online tab showed the new text without reload**, and the stored document (`ETag …4`) contained it. Implemented as `buildWordPutChanges(template, { fromText, toText })`.
+
+A replay that only substitutes text **without** advancing the revision is accepted
+(`StatusCode 0`) but silently ignored — that was the first failure mode.

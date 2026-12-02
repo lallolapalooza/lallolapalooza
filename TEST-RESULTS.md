@@ -68,9 +68,10 @@ tests.
 | Step | Evidence |
 |---|---|
 | Capture | `POST /we/OneNote.ashx?perfTag=PutChanges_new_1` with `{Mode:2, srs:[[3,{ObjectId, ClassId, Revision:{Id,FileId}, Properties:[id,value,…]}]]}`; paragraph text appears as property `469769250` |
-| Replay | same URL/headers, text substituted |
-| Response | `200`, `Responses[[3,{StatusCode:0, IsConflict:false, MergedChanges:{RevisionList…}}]]` |
-| Result | **accepted but not applied**: open tab and stored file unchanged; payload depends on the object/property-set graph and current revision, so blind text substitution is insufficient |
+| Diff pass | successive edits show the body is a revision manifest: `Revision.Id` advances (`…|39` → `…|40`), `BaseId`/`ExpectedLatestId` point at the previous revision, text lives in property `469769250` |
+| Replay | advance revision, set base/expected to the previous id, rewrite the text property |
+| Response | `200`, `RevisionId: "<guid>|40"`, `RevisionSequenceNumber`, `IsConflict:false` |
+| Result | **applied**: open tab showed `…X1X2-R` without reload; stored file (`ETag …4`) contains it |
 
 Schema in `addins/collab/docs/coauthoring-word.md`; `buildWordPutChanges` is template-only and documented as such.
 

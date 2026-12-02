@@ -65,17 +65,36 @@ export function buildSetCellRequest(template, { sheet, row, column, text, revisi
   return { url: template.url, headers: template.headers || {}, body };
 }
 
-// Word: build a PutChanges request from a captured template by replacing a text run.
-// NOTE: the captured payload is a property-set patch keyed by ObjectId/ClassId and a revision;
-// substituting text alone is accepted by the service but does not change the document. Kept as a
-// template-rewrite helper only; see docs/coauthoring-word.md.
+// Word: build the next PutChanges revision from a captured template.
+// The captured payload is a full revision manifest: the replay must advance Revision.Id, point
+// BaseId/ExpectedLatestId at the previous revision, and rewrite the text property (469769250).
+// Verified live: the service stamped RevisionId "<guid>|<seq+1>" and the open tab updated.
 export function buildWordPutChanges(template, { fromText, toText }) {
   if (!template || !template.body) throw new Error("template with body required");
   if (typeof fromText !== "string" || typeof toText !== "string") throw new Error("fromText/toText required");
-  if (!template.body.includes(fromText)) throw new Error("fromText not present in template");
-  return {
-    url: template.url,
-    headers: template.headers || {},
-    body: template.body.split(fromText).join(toText),
-  };
+  const data = JSON.parse(template.body);
+  const op = data?.srs?.[0]?.[1];
+  if (!op || !op.Revision?.Id) throw new Error("template is not a PutChanges revision manifest");
+  const current = op.Revision.Id;
+  const [guid, seq] = current.split("|");
+  const next = `${guid}|${Number(seq) + 1}`;
+  op.Revision.BaseId = current;
+  op.Revision.ExpectedLatestId = current;
+  op.ExpectedLatestId = current;
+  op.Revision.Id = next;
+  op.ClientToWfeTime = 0;
+  let touched = 0;
+  for (const group of op.Revision.ObjectGroups || []) {
+    for (const obj of group.Objects || []) {
+      const props = obj.Properties || [];
+      for (let i = 0; i < props.length - 1; i += 2) {
+        if (props[i] === 469769250 && typeof props[i + 1] === "string" && props[i + 1].includes(fromText)) {
+          props[i + 1] = props[i + 1].split(fromText).join(toText);
+          touched++;
+        }
+      }
+    }
+  }
+  if (!touched) throw new Error("fromText not present in the revision text properties");
+  return { url: template.url, headers: template.headers || {}, body: JSON.stringify(data), revision: next };
 }
