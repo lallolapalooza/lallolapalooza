@@ -34,6 +34,11 @@
 - Chrome relay extension loaded; mitm off; Chrome restarted normally (no proxy); no mitm CA installed.
 - Test docs: `_collab-test.xlsx` / `_collab-test.docx` in OneDrive; real workbook still has `H1=addin-1796156110582`, `F30=collab-probe-1201`.
 
+## Published repositories
+- Spec: https://github.com/lallolapalooza/m365-collaboration-protocol (this repo; `addins/` kept as a mirror)
+- Add-ins: https://github.com/lallolapalooza/gridcraft-wordcraft-collaboration (canonical monorepo: same pane, Excel + Word manifests)
+- Gist: https://gist.github.com/lallolapalooza/dd022db03daca2aae474e0a4a192e97b (description links both repos)
+
 ## Pending
 - Push spec repo (needs authorization) and the two new storytold PRs.
 - Word coauth needs the latest captured template per session (cookies/tokens scoped).
