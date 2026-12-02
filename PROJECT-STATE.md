@@ -14,6 +14,9 @@
   - https://github.com/storytold/gridcraft/pull/4984
   - https://github.com/storytold/wordcraft/pull/8297
 - Superseded and closed: sirmmo/gridcraft#5, sirmmo/wordcraft#1 (comments link the official PRs).
+- Current official PR state: OPEN, `mergeable: CONFLICTING` because they stack the sirmmo branches,
+  which themselves conflict with `main`; the last 8/5 commits are the reviewable delta. Resolution:
+  rebase the sirmmo base (or merge it first), then our commits apply cleanly.
 
 ## Add-in
 - `repo/addins/collab`: manifest.excel/word.xml, taskpane (connect, presence, share selection, Write test edit), relay (`dev-relay.mjs`), client/adapter, 27 node tests pass.
