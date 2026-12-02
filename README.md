@@ -1,4 +1,4 @@
-# lallolapalooza — collaborative editing traffic of Excel and Word (web)
+# m365-collaboration-protocol — collaborative editing traffic of Excel and Word (web)
 
 Observed wire behaviour of Microsoft 365 web editors while two sessions edit the same document,
 plus the desktop handoff path.
@@ -34,6 +34,11 @@ to both names.
 - `cobalt-subrequests.md` — 32-byte Cobalt subrequest record layout, wire encoding and op table
   (decompiled, with remaining unknowns).
 - `captures/` — live two-session capture notes and request logs.
+
+## Add-in code
+
+The Office add-ins for GridCraft and WordCraft live in their own monorepo (one shared task pane,
+two manifests): https://github.com/lallolapalooza/gridcraft-wordcraft-collaboration
 
 ## Related
 

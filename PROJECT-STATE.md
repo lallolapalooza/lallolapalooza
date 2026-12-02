@@ -1,7 +1,8 @@
 # Project state (snapshot)
 
 ## Repos / clones
-- Spec repo: `C:/Users/Francisco Herrera/Downloads/rea-work/repo` (origin `lallolapalooza/lallolapalooza`, **unpushed**, 20+ local commits ahead)
+- Spec repo: `C:/Users/Francisco Herrera/Downloads/rea-work/repo` (origin `lallolapalooza/m365-collaboration-protocol`)
+- Add-in monorepo: `lallolapalooza/gridcraft-wordcraft-collaboration` (published)
 - GridCraft clone: `work/gridcraft-lead` (origin `lallolapalooza/gridcraft`, branch `feat/office-addin-improvements`, base `sirmmo/gridcraft:feat/plugin-host@3e325c1`, 8 commits)
 - WordCraft clone: `work/wordcraft-lead` (origin `lallolapalooza/wordcraft`, branch `feat/office-addin-improvements`, base `sirmmo/wordcraft:feat/plugin-host@74eaa31`, 5 commits)
 - Support: `work/https-host` (trusted localhost cert F6244DBB…, serve.mjs + /relay proxy), `work/protocol-shim` (ms-excel/ms-word launcher, handlers restored), `work/mitm` (capture.py, flows-*.jsonl, ws-*.jsonl, replay.mjs, replay-word2.mjs)
